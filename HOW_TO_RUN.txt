@@ -1,0 +1,208 @@
+=====================================================================
+  HOW TO INSTALL AND RUN THE PLAYLIST DOWNLOADER   (Windows)
+=====================================================================
+
+You only do STEPS 1 to 6 one time. After that, use STEP 8 to run it.
+
+The folder should contain these 4 files:
+    playlist_downloader.py     the script
+    account_credentials.txt    your settings and login
+    requirements.txt           the list of packages to install
+    HOW_TO_RUN.txt             this help
+
+
+---------------------------------------------------------------------
+STEP 1 - Install Python (skip if you already have it)
+---------------------------------------------------------------------
+ 1. Go to  https://www.python.org/downloads/  and install Python 3.10 or newer.
+ 2. IMPORTANT: on the first screen of the installer, tick the box
+    "Add python.exe to PATH". Then click Install.
+ 3. Check it worked. Open a terminal (Step 3) and type:
+        python --version
+    You should see something like  Python 3.12.x
+
+
+---------------------------------------------------------------------
+STEP 2 - Put the files in one folder
+---------------------------------------------------------------------
+ Example:  C:\PlaylistDownloader
+ All 4 files must be together in that folder.
+ The folder "song" with your music will be created here too.
+
+
+---------------------------------------------------------------------
+STEP 3 - Open a terminal inside that folder
+---------------------------------------------------------------------
+ 1. Open the folder in File Explorer.
+ 2. Click on the address bar at the top (where the path is written).
+ 3. Type   cmd   and press Enter.
+ A black window opens. Every command below is typed in this window.
+
+
+---------------------------------------------------------------------
+STEP 4 - Install the packages
+---------------------------------------------------------------------
+ Type this and press Enter:
+
+        pip install -r requirements.txt
+
+ Wait until it finishes. This installs: playwright, yt-dlp and mutagen.
+
+ You do NOT need to run "playwright install". The script uses the
+ Microsoft Edge or Google Chrome that is already on your PC.
+ (Only if neither browser can be opened, run:
+        python -m playwright install chromium )
+
+
+---------------------------------------------------------------------
+STEP 5 - Install ffmpeg  (needed for "yt-dlp" and "auto" only)
+---------------------------------------------------------------------
+ If your downloader is "yout", you can skip this step.
+
+ Type this and press Enter:
+
+        winget install Gyan.FFmpeg
+
+ Then CLOSE the black window and open a new one (Step 3 again).
+ Check it worked:
+
+        ffmpeg -version
+
+ If winget does not work, download ffmpeg from  https://www.gyan.dev/ffmpeg/builds/
+ and add its "bin" folder to your PATH.
+ If ffmpeg is missing, "auto" mode will tell you and use yout.com only.
+
+
+---------------------------------------------------------------------
+STEP 6 - Fill in account_credentials.txt
+---------------------------------------------------------------------
+ Open it with Notepad and change these lines:
+
+    app = Spotify                  <- Spotify  or  Apple Music
+    email = you@gmail.com          <- your account email
+    password = yourpassword        <- your account password
+    downloader = auto              <- yout  or  yt-dlp  or  auto
+
+ All allowed values are written inside the file itself, above each line.
+ No quotes. Keep the file private.
+
+
+---------------------------------------------------------------------
+STEP 7 - Do a small test first (recommended)
+---------------------------------------------------------------------
+ Type:
+
+        python playlist_downloader.py --limit 2 --playlist "Atif Aslam"
+
+ This reads only the playlists with "Atif Aslam" in the name and only the
+ first 2 songs of each. If it works, you are ready for the full run.
+
+ What happens:
+   - A browser window opens and logs in. If a captcha or a code appears,
+     finish it in that window. The script waits for you.
+   - Do not close the browser window while the script is running.
+   - Your login is remembered, so next time it is faster.
+
+
+---------------------------------------------------------------------
+STEP 8 - Run it for real
+---------------------------------------------------------------------
+ Type:
+
+        python playlist_downloader.py
+
+ Your songs appear in the folder  song\<playlist name>\Title - Artist.mp3
+ When it finishes, a colored summary is shown, and it is also saved as
+ logs\summary.html (double-click it to open).
+
+ You can stop any time with  Ctrl + C.  Songs already downloaded are safe.
+ Running it again continues and skips what you already have.
+ It reads one playlist, finishes its download attempts, then opens the next.
+ Songs shared by playlists are copied from existing downloads.
+ Run without --playlist to process every playlist found in Your Library.
+ The log lists the detected playlists before processing begins.
+
+
+---------------------------------------------------------------------
+OTHER COMMANDS
+---------------------------------------------------------------------
+ python playlist_downloader.py --retry
+     Downloads the songs you picked in logs\unmatched_songs.csv
+     (see "SONGS I WAS NOT SURE ABOUT" below).
+
+ python playlist_downloader.py --again
+     Searches again for songs that were "not sure" before.
+
+ python playlist_downloader.py --limit 5
+     Only the first 5 songs of each playlist.
+
+ python playlist_downloader.py --playlist Haryanvi
+     Only playlists with "Haryanvi" in their name.
+
+
+---------------------------------------------------------------------
+WHAT THE COLORS MEAN (in the summary)
+---------------------------------------------------------------------
+ GREEN   - song downloaded OK
+ BLUE    - skipped, you already had it
+ YELLOW  - I was not sure which YouTube song is the right one
+ RED     - the download failed
+ PURPLE  - a website looked different (its design changed)
+
+
+---------------------------------------------------------------------
+THE LOG FILES  (in the "logs" folder)
+---------------------------------------------------------------------
+ run_log.txt            the story of each run in short, simple sentences
+ unmatched_songs.csv    songs I was not sure about, with 3 options each
+ failed_downloads.csv   songs that could not be downloaded
+ summary.html           the colored summary of the last run
+ layout_problems\       pictures of pages that looked different
+
+
+---------------------------------------------------------------------
+SONGS I WAS NOT SURE ABOUT
+---------------------------------------------------------------------
+ 1. Open  logs\unmatched_songs.csv  (it opens in Excel).
+ 2. Look at Option 1, Option 2 and Option 3 for each song.
+    Each option shows: title | channel | length | link
+ 3. In the column "Your choice" type 1, 2 or 3. Save and close the file.
+ 4. Run:   python playlist_downloader.py --retry
+
+
+---------------------------------------------------------------------
+IF SOMETHING GOES WRONG
+---------------------------------------------------------------------
+ "Please fix these things in account_credentials.txt"
+     Read the lines it shows. They tell you exactly what to change.
+
+ Too many songs are "not sure"
+     In account_credentials.txt set  duration_tolerance = 10  (or 15).
+     Then run with --again.
+
+ yout.com shows a captcha or gets stuck
+     Solve the captcha in the browser window if you see it. Or set
+     workers = 2 (or 1). Or set  downloader = auto  so yt-dlp takes over.
+
+ The summary shows PURPLE "Website changed"
+     That website changed its design. The log says which website and which
+     part. A picture is saved in logs\layout_problems. Until the script is
+     updated, use  downloader = yt-dlp  for downloads.
+
+ Google blocks the login ("this browser may not be secure")
+     Log in by hand in the browser window one time. The script waits for
+     you and remembers the login for next time.
+
+ The browser does not open
+     Make sure Microsoft Edge or Google Chrome is installed. You can pick
+     one with  browser = edge  or  browser = chrome  in the credentials file.
+     As a last try:   python -m playwright install chromium
+
+
+---------------------------------------------------------------------
+GOOD TO KNOW
+---------------------------------------------------------------------
+ - Keep account_credentials.txt private. Your password is written in it.
+ - Free yout.com output is 128 kbps. yt-dlp can give up to 320 kbps.
+ - Both the playlist reading and the yout.com button-clicking will need a
+   fix if those sites change their layout.

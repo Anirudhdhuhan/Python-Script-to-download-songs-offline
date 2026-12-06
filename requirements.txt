@@ -1,0 +1,40 @@
+# =====================================================================
+#  REQUIREMENTS  -  the extra Python packages this script needs
+# =====================================================================
+#  How to install them (type this in the terminal, inside this folder):
+#
+#      pip install -r requirements.txt
+#
+#  Full step-by-step help is in the file  HOW_TO_RUN.txt
+# =====================================================================
+
+# playwright : opens and controls your browser (Edge or Chrome)
+playwright>=1.40
+
+# yt-dlp : downloads songs without a website (used by "yt-dlp" and "auto")
+yt-dlp>=2024.1.1
+
+# mutagen : writes the song title and artist inside the MP3 file
+mutagen>=1.47
+
+
+# =====================================================================
+#  ALSO NEEDED (not installed with pip)
+# =====================================================================
+#  ffmpeg : turns the audio into MP3 for the "yt-dlp" and "auto" modes.
+#  Windows install:   winget install Gyan.FFmpeg
+#  (details are in HOW_TO_RUN.txt)
+
+
+# =====================================================================
+#  NOTES - PLEASE READ
+# =====================================================================
+# - Parallel tabs on yout.com can trigger rate limits or captchas, so keep
+#   "workers" at 3 or lower if it starts getting stuck. That's another
+#   reason the "auto" downloader option is useful.
+#
+# - Both the playlist reading and the yout.com button-clicking will need a
+#   fix if those sites change their layout.
+#
+# - Free yout.com output stays at 128 kbps. Only yt-dlp can give better
+#   quality.
