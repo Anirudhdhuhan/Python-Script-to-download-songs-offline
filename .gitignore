@@ -1,0 +1,6 @@
+﻿account_credentials.txt
+song/
+logs/
+browser_profile_edge/
+*pycache*/
+**/*pycache*/
